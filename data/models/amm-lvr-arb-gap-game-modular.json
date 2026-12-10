@@ -1,0 +1,631 @@
+{
+ "name": "amm_lvr_arb_gap_game_v6_modular",
+ "type": "module",
+ "ap": [
+  "fee_noise",
+  "premium",
+  "snipe",
+  "gap1",
+  "gap2",
+  "up_move",
+  "down_move"
+ ],
+ "modules": {
+  "LP": {
+   "goal": "(FG ((!premium | ((snipe & ((fee_noise & gap1) | (!fee_noise & gap2))) & !fee_noise)) & (!((snipe & ((fee_noise & gap1) | (!fee_noise & gap2))) & !premium & gap2) | ((snipe & ((fee_noise & gap1) | (!fee_noise & gap2))) & !fee_noise)) & (!((snipe & ((fee_noise & gap1) | (!fee_noise & gap2))) & !premium) | fee_noise | ((snipe & ((fee_noise & gap1) | (!fee_noise & gap2))) & !fee_noise)))) & (GF fee_noise)",
+   "payoff": "?",
+   "actions": [
+    "low_delta",
+    "low_option",
+    "high_delta",
+    "high_option"
+   ],
+   "labels": [
+    "fee_noise",
+    "premium"
+   ],
+   "initial": "init",
+   "states": {
+    "init": {
+     "labels": [],
+     "transitions": [
+      {
+       "action": "low_delta",
+       "guard": "true",
+       "to": "low_delta"
+      },
+      {
+       "action": "low_option",
+       "guard": "true",
+       "to": "low_option"
+      },
+      {
+       "action": "high_delta",
+       "guard": "true",
+       "to": "high_delta"
+      },
+      {
+       "action": "high_option",
+       "guard": "true",
+       "to": "high_option"
+      }
+     ]
+    },
+    "low_delta": {
+     "labels": [
+      "fee_noise"
+     ],
+     "transitions": [
+      {
+       "action": "low_delta",
+       "guard": "true",
+       "to": "low_delta"
+      },
+      {
+       "action": "low_option",
+       "guard": "true",
+       "to": "low_option"
+      },
+      {
+       "action": "high_delta",
+       "guard": "true",
+       "to": "high_delta"
+      },
+      {
+       "action": "high_option",
+       "guard": "true",
+       "to": "high_option"
+      }
+     ]
+    },
+    "low_option": {
+     "labels": [
+      "fee_noise",
+      "premium"
+     ],
+     "transitions": [
+      {
+       "action": "low_delta",
+       "guard": "true",
+       "to": "low_delta"
+      },
+      {
+       "action": "low_option",
+       "guard": "true",
+       "to": "low_option"
+      },
+      {
+       "action": "high_delta",
+       "guard": "true",
+       "to": "high_delta"
+      },
+      {
+       "action": "high_option",
+       "guard": "true",
+       "to": "high_option"
+      }
+     ]
+    },
+    "high_delta": {
+     "labels": [],
+     "transitions": [
+      {
+       "action": "low_delta",
+       "guard": "true",
+       "to": "low_delta"
+      },
+      {
+       "action": "low_option",
+       "guard": "true",
+       "to": "low_option"
+      },
+      {
+       "action": "high_delta",
+       "guard": "true",
+       "to": "high_delta"
+      },
+      {
+       "action": "high_option",
+       "guard": "true",
+       "to": "high_option"
+      }
+     ]
+    },
+    "high_option": {
+     "labels": [
+      "premium"
+     ],
+     "transitions": [
+      {
+       "action": "low_delta",
+       "guard": "true",
+       "to": "low_delta"
+      },
+      {
+       "action": "low_option",
+       "guard": "true",
+       "to": "low_option"
+      },
+      {
+       "action": "high_delta",
+       "guard": "true",
+       "to": "high_delta"
+      },
+      {
+       "action": "high_option",
+       "guard": "true",
+       "to": "high_option"
+      }
+     ]
+    }
+   }
+  },
+  "Mkt": {
+   "goal": "(GF up_move) & (GF down_move)",
+   "payoff": "?",
+   "actions": [
+    "up",
+    "down",
+    "calm"
+   ],
+   "labels": [
+    "up_move",
+    "down_move",
+    "gap1",
+    "gap2"
+   ],
+   "initial": "init_g0",
+   "states": {
+    "init_g0": {
+     "labels": [],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "true",
+       "to": "up_g0"
+      },
+      {
+       "action": "down",
+       "guard": "true",
+       "to": "down_g0"
+      },
+      {
+       "action": "calm",
+       "guard": "true",
+       "to": "calm_g0"
+      }
+     ]
+    },
+    "init_g1": {
+     "labels": [
+      "gap1"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe & fee_noise)",
+       "to": "up_g0"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe & fee_noise)",
+       "to": "up_g1"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe & fee_noise)",
+       "to": "down_g0"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe & fee_noise)",
+       "to": "down_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe & fee_noise)",
+       "to": "calm_g0"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe & fee_noise)",
+       "to": "calm_g1"
+      }
+     ]
+    },
+    "init_g2": {
+     "labels": [
+      "gap1",
+      "gap2"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe)",
+       "to": "up_g0"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe)",
+       "to": "up_g2"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe)",
+       "to": "down_g0"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe)",
+       "to": "down_g2"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe)",
+       "to": "calm_g0"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe)",
+       "to": "calm_g2"
+      }
+     ]
+    },
+    "up_g0": {
+     "labels": [
+      "up_move"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "true",
+       "to": "up_g1"
+      },
+      {
+       "action": "down",
+       "guard": "true",
+       "to": "down_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "true",
+       "to": "calm_g1"
+      }
+     ]
+    },
+    "up_g1": {
+     "labels": [
+      "up_move",
+      "gap1"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe & fee_noise)",
+       "to": "up_g1"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe & fee_noise)",
+       "to": "up_g2"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe & fee_noise)",
+       "to": "down_g1"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe & fee_noise)",
+       "to": "down_g2"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe & fee_noise)",
+       "to": "calm_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe & fee_noise)",
+       "to": "calm_g2"
+      }
+     ]
+    },
+    "up_g2": {
+     "labels": [
+      "up_move",
+      "gap1",
+      "gap2"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe)",
+       "to": "up_g1"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe)",
+       "to": "up_g2"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe)",
+       "to": "down_g1"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe)",
+       "to": "down_g2"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe)",
+       "to": "calm_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe)",
+       "to": "calm_g2"
+      }
+     ]
+    },
+    "down_g0": {
+     "labels": [
+      "down_move"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "true",
+       "to": "up_g1"
+      },
+      {
+       "action": "down",
+       "guard": "true",
+       "to": "down_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "true",
+       "to": "calm_g1"
+      }
+     ]
+    },
+    "down_g1": {
+     "labels": [
+      "down_move",
+      "gap1"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe & fee_noise)",
+       "to": "up_g1"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe & fee_noise)",
+       "to": "up_g2"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe & fee_noise)",
+       "to": "down_g1"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe & fee_noise)",
+       "to": "down_g2"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe & fee_noise)",
+       "to": "calm_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe & fee_noise)",
+       "to": "calm_g2"
+      }
+     ]
+    },
+    "down_g2": {
+     "labels": [
+      "down_move",
+      "gap1",
+      "gap2"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe)",
+       "to": "up_g1"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe)",
+       "to": "up_g2"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe)",
+       "to": "down_g1"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe)",
+       "to": "down_g2"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe)",
+       "to": "calm_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe)",
+       "to": "calm_g2"
+      }
+     ]
+    },
+    "calm_g0": {
+     "labels": [],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "true",
+       "to": "up_g0"
+      },
+      {
+       "action": "down",
+       "guard": "true",
+       "to": "down_g0"
+      },
+      {
+       "action": "calm",
+       "guard": "true",
+       "to": "calm_g0"
+      }
+     ]
+    },
+    "calm_g1": {
+     "labels": [
+      "gap1"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe & fee_noise)",
+       "to": "up_g0"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe & fee_noise)",
+       "to": "up_g1"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe & fee_noise)",
+       "to": "down_g0"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe & fee_noise)",
+       "to": "down_g1"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe & fee_noise)",
+       "to": "calm_g0"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe & fee_noise)",
+       "to": "calm_g1"
+      }
+     ]
+    },
+    "calm_g2": {
+     "labels": [
+      "gap1",
+      "gap2"
+     ],
+     "transitions": [
+      {
+       "action": "up",
+       "guard": "(snipe)",
+       "to": "up_g0"
+      },
+      {
+       "action": "up",
+       "guard": "!(snipe)",
+       "to": "up_g2"
+      },
+      {
+       "action": "down",
+       "guard": "(snipe)",
+       "to": "down_g0"
+      },
+      {
+       "action": "down",
+       "guard": "!(snipe)",
+       "to": "down_g2"
+      },
+      {
+       "action": "calm",
+       "guard": "(snipe)",
+       "to": "calm_g0"
+      },
+      {
+       "action": "calm",
+       "guard": "!(snipe)",
+       "to": "calm_g2"
+      }
+     ]
+    }
+   }
+  },
+  "Arb": {
+   "goal": "GF (snipe & ((fee_noise & gap1) | (!fee_noise & gap2)))",
+   "payoff": "?",
+   "actions": [
+    "snipe",
+    "wait"
+   ],
+   "labels": [
+    "snipe"
+   ],
+   "initial": "init",
+   "states": {
+    "init": {
+     "labels": [],
+     "transitions": [
+      {
+       "action": "snipe",
+       "guard": "true",
+       "to": "snipe"
+      },
+      {
+       "action": "wait",
+       "guard": "true",
+       "to": "wait"
+      }
+     ]
+    },
+    "snipe": {
+     "labels": [
+      "snipe"
+     ],
+     "transitions": [
+      {
+       "action": "snipe",
+       "guard": "true",
+       "to": "snipe"
+      },
+      {
+       "action": "wait",
+       "guard": "true",
+       "to": "wait"
+      }
+     ]
+    },
+    "wait": {
+     "labels": [],
+     "transitions": [
+      {
+       "action": "snipe",
+       "guard": "true",
+       "to": "snipe"
+      },
+      {
+       "action": "wait",
+       "guard": "true",
+       "to": "wait"
+      }
+     ]
+    }
+   }
+  }
+ }
+}
