@@ -173,7 +173,7 @@ CGES builds on the following open-source projects:
 
 For questions about CGES and the associated research, contact:
 
-- **Alireza Farhadi** — [alireza.farhadi92@sharif.edu](mailto:alireza.farhadi92@sharif.edu)
+- **Alireza Farhadi** — [alireza.farhadi@gmail.com](mailto:alireza.farhadi@gmail.com)
 
 ---
 
