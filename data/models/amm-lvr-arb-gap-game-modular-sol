@@ -1,0 +1,51 @@
+digraph {
+HS_2 [shape=record,label="{low_delta,up_g2,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|<[], [GFp6, GFp0, GFp5]> [GWR=(G(!p0\|p1\|!p2\|!p3\|!p4)&G(!p1\|(!p0&p2&p4))&G(!p2\|((p0\|!p4)&(!p0\|!p3)))), FUM=RoundRobinState\{index=0, state=Fp0\}]}"]
+HS_3 [shape=record,label="{high_delta,down_g2,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|<[], [GFp6, GFp0, GFp5]> [GWR=(G(!p0\|p1\|!p2\|!p3\|!p4)&G(!p1\|(!p0&p2&p4))&G(!p2\|((p0\|!p4)&(!p0\|!p3)))), FUM=RoundRobinState\{index=2, state=Fp6\}]}"]
+HS_1 [shape=record,label="{low_delta,up_g1,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|<[], [GFp6, GFp0, GFp5]> [GWR=(G(!p0\|p1\|!p2\|!p3\|!p4)&G(!p1\|(!p0&p2&p4))&G(!p2\|((p0\|!p4)&(!p0\|!p3)))), FUM=RoundRobinState\{index=2, state=Fp6\}]}"]
+HS_4 [shape=record,label="{init,init_g0,init|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|(GFfee_noise & GFup_move & GFdown_move & FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)) & FG(!snipe \| ((fee_noise \| !gap2) & (!fee_noise \| !gap1))))}"]
+HS_0 [shape=record,label="{low_delta,up_g0,snipe|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|<[], [GFp6, GFp0, GFp5]> [GWR=(G(!p0\|p1\|!p2\|!p3\|!p4)&G(!p1\|(!p0&p2&p4))&G(!p2\|((p0\|!p4)&(!p0\|!p3)))), FUM=RoundRobinState\{index=0, state=Fp0\}]}"]
+GS_8 [shape=record,style=dotted,label="{high_option,calm_g1,snipe|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|0"]
+GS_7 [shape=record,style=dotted,label="{low_delta,up_g1,snipe|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|1"]
+GS_2 [shape=record,style=dotted,label="{high_delta,calm_g1,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|0"]
+GS_12 [shape=record,style=dotted,label="{high_option,calm_g1,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|0"]
+GS_15 [shape=record,style=dotted,label="{high_delta,calm_g1,snipe|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|0"]
+GS_0 [shape=record,style=dotted,label="{low_delta,up_g0,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|1"]
+GS_14 [shape=record,style=dotted,label="{high_delta,down_g2,snipe|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|1"]
+GS_6 [shape=record,style=dotted,label="{low_delta,up_g2,snipe|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))}|1"]
+HS_2 -> HS_3 [label="high_delta, down, wait",penwidth=2];
+HS_2 -> GS_14 [style=dotted,label="high_delta, down, snipe"];
+HS_3 -> HS_2 [label="low_delta, up, wait",penwidth=2];
+HS_3 -> GS_6 [style=dotted,label="low_delta, up, snipe"];
+HS_1 -> HS_3 [label="high_delta, down, wait",penwidth=2];
+HS_1 -> GS_14 [style=dotted,label="high_delta, down, snipe"];
+HS_4 -> HS_0 [label="low_delta, up, snipe",penwidth=2];
+HS_4 -> GS_0 [style=dotted,label="low_delta, up, wait"];
+HS_0 -> HS_1 [label="low_delta, up, wait",penwidth=2];
+HS_0 -> GS_7 [style=dotted,label="low_delta, up, snipe"];
+GS_0 -> GS_8 [label="high_option, calm, snipe",]
+GS_0 -> GS_12 [label="high_option, calm, wait",style=dotted]
+GS_2 -> GS_2 [label="high_delta, calm, wait",style=dotted]
+GS_2 -> GS_15 [label="high_delta, calm, snipe",]
+GS_6 -> GS_2 [label="high_delta, calm, wait",]
+GS_6 -> GS_15 [label="high_delta, calm, snipe",style=dotted]
+GS_7 -> GS_2 [label="high_delta, calm, wait",]
+GS_7 -> GS_15 [label="high_delta, calm, snipe",style=dotted]
+GS_8 -> GS_2 [label="high_delta, calm, wait",]
+GS_8 -> GS_15 [label="high_delta, calm, snipe",style=dotted]
+GS_12 -> GS_2 [label="high_delta, calm, wait",]
+GS_12 -> GS_15 [label="high_delta, calm, snipe",style=dotted]
+GS_14 -> GS_2 [label="high_delta, calm, wait",style=dotted]
+GS_14 -> GS_15 [label="high_delta, calm, snipe",]
+GS_15 -> GS_2 [label="high_delta, calm, wait",style=dotted]
+GS_15 -> GS_15 [label="high_delta, calm, snipe",]
+}
+digraph {
+HS_3 [shape=record,label="{low_delta,up_g0,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|<[], [GF(p2&((p0&p3)\|(!p0&p4))), GFp0, GFp6, GFp5]> [GWR=(G(!p0\|p1\|!p2\|!p3\|!p4)&G(!p1\|(!p0&p2&p4))), FUM=RoundRobinState\{index=0, state=Fp0\}]}"]
+HS_0 [shape=record,label="{high_option,calm_g2,snipe|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|<[], [GF(p2&((p0&p3)\|(!p0&p4))), GFp0, GFp6, GFp5]> [GWR=(G(!p0\|p1\|!p2\|!p3\|!p4)&G(!p1\|(!p0&p2&p4))), FUM=RoundRobinState\{index=3, state=F(p2&((p0&p3)\|(!p0&p4)))\}]}"]
+HS_2 [shape=record,label="{low_delta,down_g1,wait|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|<[], [GF(p2&((p0&p3)\|(!p0&p4))), GFp0, GFp6, GFp5]> [GWR=(G(!p0\|p1\|!p2\|!p3\|!p4)&G(!p1\|(!p0&p2&p4))), FUM=RoundRobinState\{index=2, state=Fp6\}]}"]
+HS_1 [shape=record,label="{init,init_g0,init|Arb: GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2)))|LP: (GFfee_noise & ((G(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & G(!premium \| (!fee_noise & snipe & gap2))) \| (FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)))))|Mkt: (GFup_move & GFdown_move)|(GFfee_noise & GFup_move & GFdown_move & FG(!fee_noise \| premium \| !snipe \| !gap1 \| !gap2) & FG(!premium \| (!fee_noise & snipe & gap2)) & GF(snipe & ((fee_noise & gap1) \| (!fee_noise & gap2))))}"]
+HS_3 -> HS_2 [label="low_delta, down, wait",penwidth=2];
+HS_0 -> HS_3 [label="low_delta, up, wait",penwidth=2];
+HS_2 -> HS_0 [label="high_option, calm, snipe",penwidth=2];
+HS_1 -> HS_3 [label="low_delta, up, wait",penwidth=2];
+}
